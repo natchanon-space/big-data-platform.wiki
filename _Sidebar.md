@@ -4,6 +4,7 @@
     * [Before We Start](./0_BeforeWeStart)
     * [Hadoop Installation (Single Node)](./1_HadoopInstallation)
     * [MapReduce Example](./2_MapReduce)
+    * [Hive](./3_1_Hive)
   * Others
     * [General Problems](./GeneralProblems)
     * [Useful Links](./UsefulLinks)
