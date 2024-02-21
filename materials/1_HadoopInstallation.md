@@ -114,6 +114,7 @@ jps
 ```
 
 We should have something like this
+
 [[/images/materials/hadoop-installation-jps-result.png]]
 
 Additionally, we should be able to connect to

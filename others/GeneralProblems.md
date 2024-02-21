@@ -2,7 +2,8 @@
 
 ## `<user>` is not in the sudoers file.
 
-![problem](/images/others/sudoers-permission.png)
+[[/images/others/sudoers-permission.png]]
+
 [Original Answer](https://stackoverflow.com/questions/47806576/linux-username-is-not-in-the-sudoers-file-this-incident-will-be-reported)
 
 Connect to `root` and then use this command
@@ -24,6 +25,6 @@ If we try to `ping www.google.com` and lose all the packages or cannot download 
 
 To solve this problem, make sure we connect to the `ku` wiki with our VM's IP address. If we connect it correctly, the result will look like this, and we will be able to connect our VM to the internet.
 
-![ans](/images/others/vm-connection-example.png)
+[[/images/others/vm-connection-example.png]]
 
 ---
