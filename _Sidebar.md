@@ -1,8 +1,8 @@
 # Table of Contents
   * [Home](./Home)
   * Class Materials
-    * [Before We Start](./materials/0_BeforeWeStart.md)
-    * [Hadoop Installation (Single Node)](./materials/1_HadoopInstallation.md)
+    * [Before We Start](/materials/0_BeforeWeStart.md)
+    * [Hadoop Installation (Single Node)](/materials/1_HadoopInstallation.md)
   * Others
 
 
