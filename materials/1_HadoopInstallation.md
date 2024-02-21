@@ -114,7 +114,7 @@ jps
 ```
 
 We should have something like this
-![jps-result](/images/materials/hadoop-installation-jps-result.png)
+[[/images/materials/hadoop-installation-jps-result.png]]
 
 Additionally, we should be able to connect to
 * node status `http://<yourip>:9870/`
