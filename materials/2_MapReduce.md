@@ -88,4 +88,109 @@ hdfs dfs -head /dft-output/part-r-00000
 
 ## Compile custom jar files
 
-This section is a simplified version of this [tutorial](https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html).
+There are several commands that nessessary for compiling and running `jar` file suppose that we want to start from `.java` file.
+
+```bash
+# compile .java to .class
+javac <map-reduce>.java -cp $(hadoop classpath)
+
+# general-purpose archiving and compression tool that make java package
+jar cf <map-reduce>.jar <map-reduce>*.class
+
+# run .jar file
+hadoop jar <map-reduce>.jar <map-reduce> <hdfs_input_dir>  <hdfs_output_dir>
+```
+
+### Example `WordCount.java`
+
+This section is a simplified version of this [tutorial](https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html) (better version of this program can be found here as well).
+
+Suppose that we have map reduce source `WordCount.java` as follows
+```java
+import java.io.IOException;
+import java.util.StringTokenizer;
+
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class WordCount {
+
+  public static class TokenizerMapper
+       extends Mapper<Object, Text, Text, IntWritable>{
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+
+    public void map(Object key, Text value, Context context
+                    ) throws IOException, InterruptedException {
+      StringTokenizer itr = new StringTokenizer(value.toString());
+      while (itr.hasMoreTokens()) {
+        word.set(itr.nextToken());
+        context.write(word, one);
+      }
+    }
+  }
+
+  public static class IntSumReducer
+       extends Reducer<Text,IntWritable,Text,IntWritable> {
+    private IntWritable result = new IntWritable();
+
+    public void reduce(Text key, Iterable<IntWritable> values,
+                       Context context
+                       ) throws IOException, InterruptedException {
+      int sum = 0;
+      for (IntWritable val : values) {
+        sum += val.get();
+      }
+      result.set(sum);
+      context.write(key, result);
+    }
+  }
+
+  public static void main(String[] args) throws Exception {
+    Configuration conf = new Configuration();
+    Job job = Job.getInstance(conf, "word count");
+    job.setJarByClass(WordCount.class);
+    job.setMapperClass(TokenizerMapper.class);
+    job.setCombinerClass(IntSumReducer.class);
+    job.setReducerClass(IntSumReducer.class);
+    job.setOutputKeyClass(Text.class);
+    job.setOutputValueClass(IntWritable.class);
+    FileInputFormat.addInputPath(job, new Path(args[0]));
+    FileOutputFormat.setOutputPath(job, new Path(args[1]));
+    System.exit(job.waitForCompletion(true) ? 0 : 1);
+  }
+}
+```
+
+First, we have to compile and package this file.
+```bash
+javac WordCount.java -cp $(hadoop classpath)
+```
+The output should be a bunch of `.class` files. For example,
+
+[[/images/materials/wordcount-01.png]]
+
+After that, we make package with `jar` command
+```bash
+jar cf WordCount.jar WordCount*.class
+```
+Now, we will have all classes in `.jar`
+
+[[/images/materials/wordcount-02.png]]
+
+And, we are now ready to run `.jar`.
+```bash
+hadoop jar WordCount.jar WordCount /dft /dft-output2
+```
+The result can be found in `hdfs`
+```bash
+hdfs dfs -head /dft-output2/part-r-00000
+```
