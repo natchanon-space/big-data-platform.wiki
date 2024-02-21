@@ -1,8 +1,8 @@
 # Table of Contents
   * [Home](./Home)
   * Class Materials
-    * [Before We Start](/materials/0_BeforeWeStart.md)
-    * [Hadoop Installation (Single Node)](/materials/1_HadoopInstallation.md)
+    * [Before We Start](https://github.com/natchanon-space/big-data-platform/wiki/0_BeforeWeStart)
+    * [Hadoop Installation (Single Node)](./1_HadoopInstallation)
   * Others
 
 
