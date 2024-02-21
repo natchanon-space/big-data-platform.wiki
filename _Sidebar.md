@@ -3,6 +3,7 @@
   * Class Materials
     * [Before We Start](./0_BeforeWeStart)
     * [Hadoop Installation (Single Node)](./1_HadoopInstallation)
+    * [MapReduce Example](./2_MapReduce)
   * Others
     * [General Problems](./GeneralProblems)
     * [Useful Links](./UsefulLinks)
